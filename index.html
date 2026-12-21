@@ -3,345 +3,288 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lourenço Santos · Senior Security Engineer</title>
-  <meta name="description" content="Lourenço Santos, Senior Security Engineer at TUI. Agentic AI security, application security, detection engineering, threat intelligence and incident response. Based in Porto, Portugal.">
-  <meta name="theme-color" content="#0a0e13">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Lourenço Santos · Senior Security Engineer">
-  <meta property="og:description" content="Agentic AI security, AppSec, detection engineering and incident response. Senior Security Engineer at TUI.">
+  <title>Lourenço Santos, Senior Security Engineer</title>
+  <meta name="description" content="Lourenço Santos is a Senior Security Engineer at TUI in Porto, working on agentic AI security, application security, detection engineering and incident response.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151411" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Lourenço Santos, Senior Security Engineer">
+  <meta property="og:description" content="Senior Security Engineer at TUI. Agentic AI security, AppSec, detection engineering and incident response.">
   <meta property="og:url" content="https://lourenco00.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%235eead4'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <meta property="og:image" content="https://lourenco00.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add("js")</script>
   <script src="scripts.js" defer></script>
 </head>
 
 <body>
-  <canvas id="network" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="nav" id="top">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Back to top"><span class="prompt">&gt;_</span> lourenco00</a>
-      <nav aria-label="Main">
-        <ul class="nav-links">
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact" class="nav-cta">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header class="site-header page">
+    <a class="site-name" href="#main">Lourenço Santos</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Porto, Portugal · open to relocation</p>
-          <h1>Lourenço Santos</h1>
-          <p class="role">Senior Security Engineer at <strong>TUI</strong></p>
-          <p class="lede">
-            I secure software and the AI agents that now write it. Five years across application security,
-            detection engineering, threat intelligence and incident response. Today I'm one of four engineers
-            leading TUI's AI transformation from a security perspective.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Get in touch</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/lourenco00/" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="btn btn-ghost" href="https://github.com/lourenco00" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
+  <main id="main">
 
-        <div class="terminal" role="region" aria-label="Interactive terminal">
-          <div class="terminal-bar">
-            <span class="tl red"></span><span class="tl yellow"></span><span class="tl green"></span>
-            <span class="terminal-title">lourenco@portfolio: ~</span>
-          </div>
-          <div class="terminal-body" id="term-body">
-            <div id="term-output" aria-live="polite"></div>
-            <form id="term-form" class="term-line" autocomplete="off">
-              <label for="term-input" class="term-prompt">lourenco@portfolio:~$</label>
-              <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Type a command, for example help">
-            </form>
-          </div>
-        </div>
+    <!-- Intro -->
+    <section class="intro page" aria-labelledby="name">
+      <h1 id="name">Lourenço Santos</h1>
+      <div class="intro-body">
+        <p class="lead">
+          Senior Security Engineer at TUI, in Porto. I keep software safe to ship, and lately
+          the AI agents that build it.
+        </p>
+        <p>
+          Five years across application security, detection engineering, threat intelligence and
+          incident response. Before TUI, I owned every security decision at a startup, from the bug
+          bounty programme to stopping a live attack in real time. M.Sc. in Advanced Cyber Security
+          from King’s College London. Open to relocation.
+        </p>
+        <p class="intro-links">
+          <a href="mailto:lourencoramossantos@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/lourenco00/">LinkedIn</a>
+          <a href="https://github.com/lourenco00">GitHub</a>
+        </p>
       </div>
+    </section>
 
-      <div class="container">
-        <ul class="stats">
-          <li><span class="stat-num">5+</span><span class="stat-label">years in security</span></li>
-          <li><span class="stat-num">1,800+</span><span class="stat-label">CI/CD pipelines scanned by PreFlight</span></li>
-          <li><span class="stat-num">#5</span><span class="stat-label">in Portugal on Hack The Box</span></li>
-          <li><span class="stat-num">M.Sc.</span><span class="stat-label">Advanced Cyber Security, King's College London</span></li>
+    <!-- Experience -->
+    <section id="experience" class="section page" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="rail-label">Experience</h2>
+
+      <div class="section-body">
+        <article class="role">
+          <p class="role-dates"><time datetime="2025-11">Nov 2025</time> – now</p>
+          <div class="role-body">
+            <h3>Senior Security Engineer, <span class="org">TUI</span></h3>
+            <p class="tagline">One of four engineers leading TUI’s AI transformation from a security perspective.</p>
+
+            <h4>Agentic AI security</h4>
+            <ul class="dash-list">
+              <li>Building the agent gateway that allows, denies or escalates for human approval each agent call to GitLab, Jira and other internal MCP servers.</li>
+              <li>Co-leading security design for AI Factory, TUI’s central registry for creating and onboarding agents, including shadow agents. Evaluated Plano (Katanemo) for the registry layer and raised an upstream issue on authenticated agent routing.</li>
+              <li>Co-authored TUI’s MCP security standards and ran “Cloak and Detonate”, a threat-modelling spike on malicious skills and MCP servers. When research showed static skill scanners are bypassed at high rates, shifted the design to sandboxed runtime containment, registry and pinning.</li>
+              <li>Added scanning of agent steering files and agent skills (NVIDIA SkillSpector) to the PreFlight CI scanner.</li>
+              <li>Deployed promptfoo for LLM evaluation behind Plano; benchmarked NeMo Guardrails and LLM Guard against commercial AI gateways.</li>
+              <li>Ran Capital One’s VulnHunter through Claude Code on Amazon Bedrock against OWASP Juice Shop; evaluated Cisco MCP Scanner and IBM ContextForge.</li>
+            </ul>
+
+            <h4>Security platforms and detection</h4>
+            <ul class="dash-list">
+              <li>Building PreFlight, a unified shift-left scanner (SAST, DAST, SCA, SBOM, API spec validation, secrets) running in 1,800+ CI/CD pipelines.</li>
+              <li>Designing reusable pipeline templates and security quality gates for GitHub Actions, GitLab CI and Jenkins, with tooling in Go and Python.</li>
+              <li>Stood up OpenCTI from scratch and added EPSS, CISA KEV and proof-of-concept signals to severity scoring, so teams prioritise by risk, not CVSS alone.</li>
+              <li>Detection-as-code on CrowdStrike Next-Gen SIEM through a SigmaHQ fork; wrote Sigma rules that caught two npm supply-chain compromises before SOC warnings.</li>
+              <li>Rolled the DevSecOps Maturity Model (DSOMM) into the GRC platform to support audits.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role">
+          <p class="role-dates"><time datetime="2024-04">Apr 2024</time> – <time datetime="2025-11">Nov 2025</time></p>
+          <div class="role-body">
+            <h3>SecOps Engineer, <span class="org">Swapcard</span></h3>
+            <p class="tagline">Owned every security decision for the company.</p>
+            <ul class="dash-list">
+              <li>Led incident response: handled two security incidents and stopped one attack in real time.</li>
+              <li>Owned the YesWeHack bug bounty programme and vulnerability management (Snyk, Jira), triaging reports and driving fixes with engineering.</li>
+              <li>Maintained PCI-DSS, SOC 2 and ISO 27001 compliance through automated tests in Drata.</li>
+              <li>Managed EDR (SentinelOne), WAF anti-bot rules (Fastly, Zscaler), DLP (Nightfall) and MDM (Kandji, Miradore).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role">
+          <p class="role-dates"><time datetime="2023-06">Jun 2023</time> – <time datetime="2024-04">Apr 2024</time></p>
+          <div class="role-body">
+            <h3>Cybersecurity Engineer, <span class="org">Robert Bosch GmbH</span></h3>
+            <ul class="dash-list">
+              <li>Automated SBOM generation from binaries, with vulnerability scanning and risk evaluation.</li>
+              <li>Built the tooling with Python, Django, Dependency-Track, MSSQL, NVD/NIST and AWS testing.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role">
+          <p class="role-dates"><time datetime="2021-09">Sep 2021</time> – <time datetime="2023-03">Mar 2023</time></p>
+          <div class="role-body">
+            <h3>Cybersecurity Engineer, <span class="org">Critical TechWorks (BMW Group)</span></h3>
+            <ul class="dash-list">
+              <li>Integrated SAST, DAST and SCA tools into pipelines and ran threat modelling.</li>
+              <li>SOC team: vulnerability assessment with Nessus, Splunk alerting, Bash and Python automation.</li>
+              <li>Brought SigmaHQ detections into Splunk dashboards through GitHub Actions and Ansible.</li>
+              <li>Built a centralised CTI platform on the DocIntel framework with a Python API.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Writing -->
+    <section id="writing" class="section page" aria-labelledby="writing-title">
+      <h2 id="writing-title" class="rail-label">Writing &amp; research</h2>
+
+      <div class="section-body">
+        <ul class="work-list">
+          <li class="work">
+            <h3><a href="projects/Securing%20PKES.pdf">Securing keyless entry systems against relay attacks</a></h3>
+            <p class="work-meta">Research paper, King’s College London, 2024 · PDF</p>
+            <p>A systematic literature review of relay attacks on passive keyless entry and start systems: how BLE and RFID distance bounding gets defeated, and what researchers and car makers are doing about it.</p>
+          </li>
+          <li class="work">
+            <h3><a href="projects/Shift-Left%20Security.pdf">Shift-left security</a></h3>
+            <p class="work-meta">B.Sc. thesis, ISEP and Critical TechWorks, 2022 · PDF</p>
+            <p>DevSecOps in practice at Critical TechWorks (BMW Group): building SAST, SCA and DAST (ZAP, Dependency-Check, Trivy) into CI/CD pipelines, threat modelling, and measuring progress with the DevSecOps Maturity Model.</p>
+          </li>
+          <li class="work">
+            <h3><a href="projects/Enigma%20Machine.pdf">The Enigma machine</a></h3>
+            <p class="work-meta">Cryptography report, King’s College London · PDF</p>
+            <p>How the plugboard and rotors encrypt, how Turing’s Bombe broke the cipher with known-plaintext cribs, and what its weaknesses still teach about cipher design.</p>
+          </li>
+          <li class="work">
+            <h3><a href="https://github.com/lourenco00">Hack The Box write-ups</a></h3>
+            <p class="work-meta">Offensive security · GitHub</p>
+            <p>Reached rank 5 in Portugal in January 2024. I keep walkthroughs and a cheat sheet for every machine I complete.</p>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker">01 · experience</p>
-          <h2>Where I've worked</h2>
-        </div>
+    <!-- Toolbox -->
+    <section id="toolbox" class="section page" aria-labelledby="toolbox-title">
+      <h2 id="toolbox-title" class="rail-label">Toolbox</h2>
 
-        <ol class="timeline">
-          <li class="job reveal">
-            <div class="job-meta">
-              <span class="job-dates">Nov 2025 – present</span>
-              <span class="badge badge-live">Current</span>
-            </div>
-            <div class="job-body">
-              <h3>Senior Security Engineer <span class="at">· TUI</span></h3>
-              <p class="job-tagline">One of four engineers leading TUI's AI transformation from a security perspective.</p>
-
-              <div class="focus-block focus-ai">
-                <h4>Agentic AI security</h4>
-                <ul>
-                  <li>Building the agent gateway that allows, denies or escalates for human approval each agent call to GitLab, Jira and other internal MCP servers.</li>
-                  <li>Co-leading security design for AI Factory, TUI's central registry for creating and onboarding agents, including shadow agents. Evaluated Plano (Katanemo) for the registry layer and raised an upstream issue on authenticated agent routing.</li>
-                  <li>Co-authored TUI's MCP security standards and ran “Cloak and Detonate”, a threat-modelling spike on malicious skills and MCP servers. When research showed static skill scanners are bypassed at high rates, shifted the design to sandboxed runtime containment, registry and pinning.</li>
-                  <li>Added scanning of agent steering files and agent skills (NVIDIA SkillSpector) to the PreFlight CI scanner.</li>
-                  <li>Deployed promptfoo for LLM evaluation behind Plano; benchmarked NeMo Guardrails and LLM Guard against commercial AI gateways.</li>
-                  <li>Ran Capital One's VulnHunter through Claude Code on Amazon Bedrock against OWASP Juice Shop; evaluated Cisco MCP Scanner and IBM ContextForge.</li>
-                </ul>
-              </div>
-
-              <div class="focus-block">
-                <h4>Security platforms and detection</h4>
-                <ul>
-                  <li>Building PreFlight, a unified shift-left scanner (SAST, DAST, SCA, SBOM, API spec validation, secrets) running in 1,800+ CI/CD pipelines.</li>
-                  <li>Designing reusable pipeline templates and security quality gates for GitHub Actions, GitLab CI and Jenkins, with tooling in Go and Python.</li>
-                  <li>Stood up OpenCTI from scratch and added EPSS, CISA KEV and proof-of-concept signals to severity scoring, so teams prioritise by risk, not CVSS alone.</li>
-                  <li>Detection-as-code on CrowdStrike Next-Gen SIEM through a SigmaHQ fork; wrote Sigma rules that caught two npm supply-chain compromises before SOC warnings.</li>
-                  <li>Rolled the DevSecOps Maturity Model (DSOMM) into the GRC platform to support audits.</li>
-                </ul>
-              </div>
-            </div>
-          </li>
-
-          <li class="job reveal">
-            <div class="job-meta"><span class="job-dates">Apr 2024 – Nov 2025</span></div>
-            <div class="job-body">
-              <h3>SecOps Engineer <span class="at">· Swapcard</span></h3>
-              <p class="job-tagline">Owned every security decision for the company.</p>
-              <ul>
-                <li>Led incident response: handled 2 security incidents and stopped 1 attack in real time.</li>
-                <li>Owned the YesWeHack bug bounty programme and vulnerability management (Snyk, Jira), triaging reports and driving fixes with engineering.</li>
-                <li>Maintained PCI-DSS, SOC 2 and ISO 27001 compliance through automated tests in Drata.</li>
-                <li>Managed EDR (SentinelOne), WAF anti-bot rules (Fastly, Zscaler), DLP (Nightfall) and MDM (Kandji, Miradore).</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="job reveal">
-            <div class="job-meta"><span class="job-dates">Jun 2023 – Apr 2024</span></div>
-            <div class="job-body">
-              <h3>Cybersecurity Engineer <span class="at">· Robert Bosch GmbH</span></h3>
-              <ul>
-                <li>Automated SBOM generation from binaries, with vulnerability scanning and risk evaluation.</li>
-                <li>Built the tooling with Python, Django, Dependency-Track, MSSQL, NVD/NIST and AWS testing.</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="job reveal">
-            <div class="job-meta"><span class="job-dates">Sep 2021 – Mar 2023</span></div>
-            <div class="job-body">
-              <h3>Cybersecurity Engineer <span class="at">· Critical TechWorks (BMW Group)</span></h3>
-              <ul>
-                <li>Integrated SAST, DAST and SCA tools into pipelines and ran threat modelling.</li>
-                <li>SOC team: vulnerability assessment with Nessus, Splunk alerting, Bash/Python automation.</li>
-                <li>Brought SigmaHQ detections into Splunk dashboards through GitHub Actions and Ansible.</li>
-                <li>Built a centralised CTI platform on the DocIntel framework with a Python API.</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker">02 · skills</p>
-          <h2>What I work with</h2>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-card skill-card-wide reveal">
-            <h3><span class="skill-icon" aria-hidden="true">◆</span> AI security</h3>
-            <p>MCP and agent security, AI gateways and guardrails, LLM evaluation, threat modelling for agents.</p>
-            <ul class="chips">
-              <li>Plano</li><li>promptfoo</li><li>NeMo Guardrails</li><li>LLM Guard</li><li>NVIDIA SkillSpector</li><li>Cisco MCP Scanner</li><li>Claude Code</li><li>Amazon Bedrock</li>
-            </ul>
-          </article>
-          <article class="skill-card reveal">
-            <h3><span class="skill-icon" aria-hidden="true">◆</span> AppSec &amp; DevSecOps</h3>
-            <ul class="chips">
-              <li>SAST</li><li>DAST</li><li>SCA</li><li>SBOM</li><li>API &amp; secrets scanning</li><li>Snyk</li><li>Dependency-Track</li><li>GitHub Actions</li><li>GitLab CI</li><li>Jenkins</li>
-            </ul>
-          </article>
-          <article class="skill-card reveal">
-            <h3><span class="skill-icon" aria-hidden="true">◆</span> Detection &amp; intel</h3>
-            <ul class="chips">
-              <li>SigmaHQ</li><li>CrowdStrike Next-Gen SIEM</li><li>Splunk</li><li>OpenCTI</li><li>Grafana</li><li>Threat modelling</li>
-            </ul>
-          </article>
-          <article class="skill-card reveal">
-            <h3><span class="skill-icon" aria-hidden="true">◆</span> Offensive testing</h3>
-            <ul class="chips">
-              <li>Burp Suite</li><li>ZAP</li><li>Metasploit</li><li>nmap</li><li>ffuf</li>
-            </ul>
-          </article>
-          <article class="skill-card reveal">
-            <h3><span class="skill-icon" aria-hidden="true">◆</span> Programming</h3>
-            <ul class="chips">
-              <li>Python</li><li>Go</li><li>Bash</li><li>Java</li><li>SQL</li>
-            </ul>
-          </article>
-          <article class="skill-card reveal">
-            <h3><span class="skill-icon" aria-hidden="true">◆</span> Cloud &amp; endpoint</h3>
-            <ul class="chips">
-              <li>AWS</li><li>SentinelOne</li><li>CrowdStrike</li><li>Fastly WAF</li><li>Zscaler</li><li>Nightfall DLP</li><li>Kandji</li><li>Miradore</li>
-            </ul>
-          </article>
-          <article class="skill-card reveal">
-            <h3><span class="skill-icon" aria-hidden="true">◆</span> GRC</h3>
-            <ul class="chips">
-              <li>PCI-DSS</li><li>SOC 2</li><li>ISO 27001</li><li>DSOMM</li><li>Drata</li><li>Bug bounty management</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section id="work" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker">03 · research &amp; writing</p>
-          <h2>Selected work</h2>
-        </div>
-
-        <div class="work-grid">
-          <a class="work-card reveal" href="projects/Securing%20PKES.pdf" target="_blank" rel="noopener">
-            <span class="work-tag">Research paper · King's College London · 2024</span>
-            <h3>Securing Keyless Entry Systems against Relay Attacks</h3>
-            <p>A systematic literature review of relay attacks on passive keyless entry and start (PKES) systems: how BLE and RFID distance bounding is defeated, and the mitigations researchers and manufacturers are deploying.</p>
-            <span class="work-link">Read the paper (PDF) →</span>
-          </a>
-          <a class="work-card reveal" href="projects/Shift-Left%20Security.pdf" target="_blank" rel="noopener">
-            <span class="work-tag">B.Sc. thesis · ISEP × Critical TechWorks · 2022</span>
-            <h3>Shift-Left Security</h3>
-            <p>DevSecOps in practice at Critical TechWorks (BMW Group): building SAST, SCA and DAST (ZAP, Dependency-Check, Trivy) into CI/CD pipelines, threat modelling, and measuring progress with the DevSecOps Maturity Model. It's the groundwork for the shift-left work I still do today.</p>
-            <span class="work-link">Read the thesis (PDF) →</span>
-          </a>
-          <a class="work-card reveal" href="projects/Enigma%20Machine.pdf" target="_blank" rel="noopener">
-            <span class="work-tag">Cryptography · King's College London</span>
-            <h3>The Enigma Machine</h3>
-            <p>How the Enigma's plugboard and rotors encrypt, how Turing's Bombe broke it with known-plaintext cribs, and what its strengths and weaknesses still teach about cipher design.</p>
-            <span class="work-link">Read the report (PDF) →</span>
-          </a>
-          <a class="work-card reveal" href="https://github.com/lourenco00" target="_blank" rel="noopener">
-            <span class="work-tag">Offensive security · Hack The Box</span>
-            <h3>Rank 5 in Portugal on Hack The Box</h3>
-            <p>Reached #5 nationally in January 2024. I keep a public GitHub repository of walkthroughs and a cheat sheet for every machine I complete.</p>
-            <span class="work-link">See it on GitHub ↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker">04 · education &amp; certifications</p>
-          <h2>Background</h2>
-        </div>
-
-        <div class="edu-grid">
-          <div class="edu-col reveal">
-            <h3 class="col-title">Education</h3>
-            <div class="edu-item">
-              <span class="edu-dates">2022 – 2024</span>
-              <h4>M.Sc. Advanced Cyber Security</h4>
-              <p>King's College London</p>
-            </div>
-            <div class="edu-item">
-              <span class="edu-dates">2018 – 2022</span>
-              <h4>B.Sc. Computer Engineering</h4>
-              <p>ISEP, Polytechnic of Porto · thesis on shift-left security</p>
-            </div>
+      <div class="section-body">
+        <dl class="def-list">
+          <div>
+            <dt>AI security</dt>
+            <dd>MCP and agent security, AI gateways and guardrails, LLM evaluation, threat modelling for agents. Plano, promptfoo, NeMo Guardrails, LLM Guard, NVIDIA SkillSpector, Cisco MCP Scanner, Claude Code, Amazon Bedrock.</dd>
           </div>
-
-          <div class="edu-col reveal">
-            <h3 class="col-title">Certifications</h3>
-            <div class="cert">
-              <span class="cert-issuer">AWS</span>
-              <span class="cert-name">Certified Solutions Architect – Associate</span>
-            </div>
-            <div class="cert">
-              <span class="cert-issuer">ISC2</span>
-              <span class="cert-name">Certified in Cybersecurity (CC) · 2024</span>
-            </div>
-            <div class="cert">
-              <span class="cert-issuer">EC-Council</span>
-              <span class="cert-name">Certified Ethical Hacker (CEH v10) · 2021 · score 95.2%</span>
-            </div>
-
-            <h3 class="col-title col-title-spaced">Also</h3>
-            <div class="cert">
-              <span class="cert-issuer">Speaking</span>
-              <span class="cert-name">Public presentation, <em>Security on the Internet</em></span>
-            </div>
-            <div class="cert">
-              <span class="cert-issuer">Languages</span>
-              <span class="cert-name">Portuguese (native) · English (fluent, IELTS 7.0)</span>
-            </div>
+          <div>
+            <dt>AppSec and DevSecOps</dt>
+            <dd>SAST, DAST, SCA, SBOM, API and secrets scanning. Snyk, Dependency-Track, GitHub Actions, GitLab CI, Jenkins.</dd>
           </div>
-        </div>
+          <div>
+            <dt>Detection and intel</dt>
+            <dd>SigmaHQ, CrowdStrike Falcon Next-Gen SIEM, Splunk, OpenCTI, Grafana, threat modelling.</dd>
+          </div>
+          <div>
+            <dt>Offensive testing</dt>
+            <dd>Burp Suite, ZAP, Metasploit, nmap, ffuf.</dd>
+          </div>
+          <div>
+            <dt>Programming</dt>
+            <dd>Python, Go, Bash, Java, SQL.</dd>
+          </div>
+          <div>
+            <dt>Cloud and endpoint</dt>
+            <dd>AWS, EDR (SentinelOne, CrowdStrike), WAF (Fastly, Zscaler), DLP (Nightfall), MDM (Kandji, Miradore).</dd>
+          </div>
+          <div>
+            <dt>GRC</dt>
+            <dd>PCI-DSS, SOC 2, ISO 27001, DSOMM, Drata, bug bounty management.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section section-contact">
-      <div class="container">
-        <div class="contact-card reveal">
-          <p class="section-kicker">05 · contact</p>
-          <h2>Let's talk security.</h2>
-          <p>Whether it's AI agent security, AppSec or a role you think I'd be right for, my inbox is open. Based in Porto and open to relocation.</p>
-          <div class="contact-links">
-            <a class="contact-link" href="mailto:lourencoramossantos@gmail.com">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.4 7H4v.3l8 5.6 8-5.6V7h-.4L12 12.2Z" fill="currentColor"/></svg>
-              lourencoramossantos@gmail.com
-            </a>
-            <a class="contact-link" href="https://www.linkedin.com/in/lourenco00/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4V9.5Z" fill="currentColor"/></svg>
-              linkedin.com/in/lourenco00
-            </a>
-            <a class="contact-link" href="https://github.com/lourenco00" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" fill="currentColor"/></svg>
-              github.com/lourenco00
-            </a>
+    <!-- Education -->
+    <section id="education" class="section page" aria-labelledby="education-title">
+      <h2 id="education-title" class="rail-label">Education</h2>
+
+      <div class="section-body">
+        <dl class="def-list">
+          <div>
+            <dt>2022 – 2024</dt>
+            <dd><strong>M.Sc. Advanced Cyber Security</strong>, King’s College London</dd>
           </div>
-        </div>
+          <div>
+            <dt>2018 – 2022</dt>
+            <dd><strong>B.Sc. Computer Engineering</strong>, ISEP, Polytechnic of Porto</dd>
+          </div>
+        </dl>
+
+        <h3 class="sub-label">Certifications</h3>
+        <dl class="def-list">
+          <div>
+            <dt>AWS</dt>
+            <dd>Certified Solutions Architect – Associate</dd>
+          </div>
+          <div>
+            <dt>ISC2</dt>
+            <dd>Certified in Cybersecurity (CC), 2024</dd>
+          </div>
+          <div>
+            <dt>EC-Council</dt>
+            <dd>Certified Ethical Hacker (CEH v10), 2021, score 95.2%</dd>
+          </div>
+        </dl>
+
+        <h3 class="sub-label">Also</h3>
+        <dl class="def-list">
+          <div>
+            <dt>Speaking</dt>
+            <dd>Public presentation, <em>Security on the Internet</em></dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>Portuguese (native), English (fluent, IELTS 7.0)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section page" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="rail-label">Contact</h2>
+
+      <div class="section-body">
+        <p class="closing">
+          Hiring for security, or working out how to let AI agents near production?
+          I’d like to hear about it.
+        </p>
+        <p class="closing-email"><a href="mailto:lourencoramossantos@gmail.com">lourencoramossantos@gmail.com</a></p>
+        <p class="closing-links">
+          <a href="https://www.linkedin.com/in/lourenco00/">LinkedIn</a>
+          <a href="https://github.com/lourenco00">GitHub</a>
+        </p>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Lourenço Santos</p>
-      <p class="footer-hint">Psst: try the terminal at the top. Type <code>help</code>.</p>
-    </div>
+  <footer class="site-footer page">
+    <p>© <span id="year">2026</span> Lourenço Santos · Porto</p>
+    <p><button type="button" class="text-button" id="terminal-open">Press <kbd>`</kbd> for a terminal</button></p>
   </footer>
+
+  <dialog id="terminal" class="terminal" aria-label="Terminal">
+    <div class="terminal-bar">
+      <span>lourenco@portfolio:~</span>
+      <button type="button" class="terminal-close" id="terminal-close" aria-label="Close terminal">esc</button>
+    </div>
+    <div class="terminal-body" id="term-body">
+      <div id="term-output" aria-live="polite"></div>
+      <form id="term-form" class="term-line" autocomplete="off">
+        <label for="term-input" class="term-prompt">$</label>
+        <input id="term-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Command, try help">
+      </form>
+    </div>
+  </dialog>
 </body>
 </html>
