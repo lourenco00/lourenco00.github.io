@@ -1,427 +1,393 @@
-// Add any custom JavaScript for your portfolio
-function initializeParticles() {
-  const particlesconfig = {
-    "particles": {
-      "number": {
-        "value": 80
-      },
-      "color": {
-        "value": "#f5f5f5"
-      },
-      "shape": {
-        "type": "circle"
-      },
-      "opacity": {
-        "value": 0.5
-      },
-      "size": {
-        "value": 3
-      },
-      "line_linked": {
-        "enable": true,
-        "distance": 150,
-        "color": "#f5f5f5",
-        "opacity": 0.4,
-        "width": 1
-      },
-      "move": {
-        "enable": true,
-        "speed": 3,
-        "direction": "none",
-        "random": false,
-        "straight": false,
-        "out_mode": "out",
-        "bounce": false,
-        "attract": {
-          "enable": false,
-          "rotateX": 600,
-          "rotateY": 1200
+/* ==========================================================================
+   Lourenço Santos · portfolio
+   - background node network (no dependencies)
+   - interactive terminal
+   - nav state + reveal-on-scroll
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  document.documentElement.classList.add("js");
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------------------------------------------------------------- */
+  /* Background network                                                      */
+  /* ---------------------------------------------------------------------- */
+
+  function initNetwork() {
+    const canvas = document.getElementById("network");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const LINK_DIST = 140;
+    let width, height, nodes = [];
+    const mouse = { x: -9999, y: -9999 };
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(90, (width * height) / 16000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.4 + 0.6,
+      }));
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const n of nodes) {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < -20) n.x = width + 20;
+        if (n.x > width + 20) n.x = -20;
+        if (n.y < -20) n.y = height + 20;
+        if (n.y > height + 20) n.y = -20;
+
+        // gentle repulsion from the cursor
+        const dx = n.x - mouse.x;
+        const dy = n.y - mouse.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 120 * 120 && d2 > 0.01) {
+          const f = (1 - Math.sqrt(d2) / 120) * 0.6;
+          n.x += (dx / Math.sqrt(d2)) * f;
+          n.y += (dy / Math.sqrt(d2)) * f;
         }
       }
-    },
-    "interactivity": {
-      "detect_on": "window",
-      "events": {
-        "onhover": {
-          "enable": true,
-          "mode": "repulse"
-        },
-        "onclick": {
-          "enable": true,
-          "mode": "push"
-        },
-        "resize": true
-      },
-      "modes": {
-        "grab": {
-          "distance": 400,
-          "line_linked": {
-            "opacity": 1
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < LINK_DIST) {
+            ctx.strokeStyle = `rgba(94, 234, 212, ${0.16 * (1 - dist / LINK_DIST)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
           }
-        },
-        "bubble": {
-          "distance": 400,
-          "size": 80,
-          "duration": 2,
-          "opacity": 8,
-          "speed": 3
-        },
-        "repulse": {
-          "distance": 200,
-          "duration": 0.4
-        },
-        "push": {
-          "particles_nb": 4
-        },
-        "remove": {
-          "particles_nb": 2
         }
       }
-    },
-    "retina_detect": true
-  };
-  particlesJS('particles-js', particlesconfig);
-}
 
-document.addEventListener("DOMContentLoaded", function () {
-
-  const helpInput = document.getElementById("help-input");
-
-  helpInput.addEventListener("click", function () {
-    this.focus();
-  });
-
-  helpInput.addEventListener("keyup", function (event) {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      const inputValue = this.value.trim();
-
-      if (validateInput(inputValue)) {
-        clearInterval(window.interval);
-        clearAllSections();
-        processCommand(inputValue);
-        this.value = "";
-
-      } else {
-        showError("Invalid command. Please enter one of the following: --help, --about, --skills, --projects, --contact");
+      ctx.fillStyle = "rgba(186, 230, 253, 0.55)";
+      for (const n of nodes) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
       }
-    }
-  });
 
-  const backgroundMusic = document.getElementById("background-music");
-  const musicButton = document.getElementById("music-button");
-
-  musicButton.addEventListener("click", function () {
-    if (backgroundMusic.paused) {
-      backgroundMusic.volume = 0.2; 
-      backgroundMusic.play();
-      musicButton.innerHTML = "<i class='fa fa-pause'></i>"; 
-    } else {
-      backgroundMusic.pause();
-      musicButton.innerHTML = "<i class='fa fa-music'></i>"; 
-    }
-  });
-
-});
-
-const aboutSubtitleElements = document.querySelectorAll(".about-subtitle");
-aboutSubtitleElements.forEach(subtitle => {
-  subtitle.addEventListener("click", () => {
-    const clicks = parseInt(subtitle.getAttribute("data-clicks"));
-    const content = subtitle.nextElementSibling;
-    if (clicks % 2 === 0) {
-      content.classList.remove("hidden");
-      subtitle.classList.add("active");
-    } else {
-      content.classList.add("hidden");
-      subtitle.classList.remove("active");
-    }
-    subtitle.setAttribute("data-clicks", clicks + 1);
-  });
-});
-
-function initializeAboutSectionEventListeners() {
-
-  const educationButton = document.querySelector("#education-button");
-  const experienceButton = document.querySelector("#experience-button");
-  const hobbiesButton = document.querySelector("#hobbies-button");
-  const traitsButton = document.querySelector("#traits-button");
-
-  const educationContent = document.getElementById("education-content");
-  const experienceContent = document.getElementById("experience-content");
-  const hobbiesContent = document.getElementById("hobbies-content");
-  const traitsContent = document.getElementById("traits-content");
-
-  function hideAllContents() {
-    educationContent.style.display = "none";
-    experienceContent.style.display = "none";
-    hobbiesContent.style.display = "none";
-    traitsContent.style.display = "none";
-  }
-
-  educationButton.addEventListener("click", () => {
-    hideAllContents();
-    educationContent.style.display = "block";
-  });
-
-  experienceButton.addEventListener("click", () => {
-    hideAllContents();
-    experienceContent.style.display = "block";
-  });
-
-  hobbiesButton.addEventListener("click", () => {
-    hideAllContents();
-    hobbiesContent.style.display = "block";
-
-  });
-
-  traitsButton.addEventListener("click", () => {
-    hideAllContents();
-    traitsContent.style.display = "block";
-  });
-}
-
-
-// ##########################     HELP      #################################
-
-function processCommand(command) {
-  document.getElementById("output").innerHTML = "";
-  if (command === "--help") {
-    const helpText = "Welcome to my portfolio!\n\n" +
-      "Here are some commands you can try:\n" +
-      "  --about    Display info about me\n" +
-      "  --skills   Display my skills\n" +
-      "  --projects Display my projects\n" +
-      "  --contact  Display my contact info\n";
-    const outputElement = document.getElementById("output");
-    outputElement.classList.remove("hidden");
-    outputElement.innerHTML = "";
-    const letters = helpText.split("");
-    let i = 0;
-    window.interval = setInterval(function () {
-      if (i < letters.length) {
-        outputElement.innerHTML += letters[i];
-        i++;
-      } else {
-        clearInterval(window.interval);
-      }
-    }, 50);
-    const projectsSection = document.getElementById("projects-section");
-    projectsSection.style.display = "none";
-    document.getElementById("about-section").style.display = "none";
-
-
-    // ##########################     ABOUT      #################################
-
-
-  } else if (command === "--about") {
-    document.getElementById("projects-section").style.display = "none";
-    const aboutSection = document.getElementById("about-section");
-    const educationContent = document.getElementById("education-content");
-    const experienceContent = document.getElementById("experience-content");
-    const hobbiesContent = document.getElementById("hobbies-content");
-    const traitsContent = document.getElementById("traits-content");
-
-    if (aboutSection.style.display === "none") {
-      aboutSection.style.display = "block";
-      educationContent.style.display = "none";
-      experienceContent.style.display = "none";
-      hobbiesContent.style.display = "none";
-      traitsContent.style.display = "none";
-
-    } else {
-      aboutSection.style.display = "none";
-
-    }
-    initializeAboutSectionEventListeners();
-  
-    const infographic = document.querySelector(".infographic");
-    infographic.style.animation = "infographic-animation 1s ease-in-out";
-
-  
-    // ##########################     CONTACT      #################################
-
-  } else if (command === "--contact") {
-    // Display the contact information with animations
-    document.getElementById("projects-section").style.display = "none";
-    const outputElement = document.getElementById("output");
-    outputElement.classList.remove("hidden");
-    outputElement.innerHTML = "<div class='contact-info' style='font-family: Arial, sans-serif; color: white;'>" +
-    "<p style='margin: 0; padding: 5px;'><strong>Lourenço Santos</strong></p>" +
-    "<p style='margin: 0; padding: 5px;'><i class='fa fa-envelope' style='width: 24px; text-align: center;'></i> E-mail: <a href='mailto:lourencoramossantos@gmail.com' style='color: white;'>lourencoramossantos@gmail.com</a></p>" +
-    "<p style='margin: 0; padding: 5px;'><i class='fa fa-linkedin' style='width: 24px; text-align: center;'></i> LinkedIn: <a href='https://www.linkedin.com/in/lourenco00/' target='_blank' style='color: white;'>lourenco00</a></p>" +
-    "<p style='margin: 0; padding: 5px;'><i class='fa fa-github' style='width: 24px; text-align: center;'></i> Github: <a href='https://github.com/lourenco00' target='_blank' style='color: white;'>lourenco00</a></p>" +
-    "<p style='margin: 0; padding: 5px;'><img src='htb.png' alt='HackTheBox Icon' style='vertical-align: middle; width: 22px; height: 22px;'> HackTheBox: <a href='https://app.hackthebox.com/profile/overview' target='_blank' style='color: white;'>lourenco00</a></p>" +
-    "</div>";
-    const contactInfo = document.querySelector(".contact-info");
-    contactInfo.style.animation = "contact-animation 1s ease-in-out";
-    const head = document.querySelector("head");
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css";
-    head.appendChild(link);
-    const projectsSection = document.getElementById("projects-section");
-    projectsSection.style.display = "none";
-    document.getElementById("about-section").style.display = "none";
-
-
-    // ##########################     PROJECTS      #################################
-
-  } else if (command === "--projects") {
-    const projectsSection = document.getElementById("projects-section");
-    const middleContent = document.querySelector(".middle-content");
-    document.getElementById("about-section").style.display = "none";
-
-    if (projectsSection.style.display === "none") {
-      projectsSection.style.display = "block";
-      const enigmaMachinePreview = document.querySelector("#enigma-machine-preview");
-      const thesisPreview = document.querySelector("#shift-left-security-preview");
-      const pkesPreview = document.querySelector("#securing-pkes-preview");
-      loadPDFPreview("projects/Enigma Machine.pdf", enigmaMachinePreview);
-      loadPDFPreview("projects/Shift-Left Security.pdf", thesisPreview);
-      loadPDFPreview("projects/Securing PKES.pdf", pkesPreview);
-    } else {
-      projectsSection.style.display = "none";
-      middleContent.style.display = "block";
+      if (!reduceMotion) requestAnimationFrame(step);
     }
 
-
-
-
-    // ##########################     SKILLS      #################################
-
-
-  } else if (command === "--skills") {
-    const skills = [
-      { technology: 'Java', score: 6 },
-      { technology: 'Python', score: 6 },
-      { technology: 'Bash', score: 4 },
-      { technology: 'C', score: 3 },
-      { technology: 'Github Actions', score: 7 },
-      { technology: 'Ansible', score: 7 },
-      { technology: 'Splunk', score: 2 },
-      { technology: 'x86 Assembly', score: 2 },
-      { technology: 'Angular', score: 3 },
-      { technology: 'SQL/NoSQL', score: 3 },
-      { technology: 'Jenkins', score: 5 },
-      { technology: 'Penetration Testing', score: 7 },
-      { technology: 'Git', score: 7 },
-      { technology: 'Linux', score: 6 },
-      { technology: 'Django', score: 7 },
-    ];
-
-
-    const outputElement = document.getElementById("output");
-    outputElement.classList.remove("hidden");
-
-    const skillsSection = document.createElement("div");
-    skillsSection.id = "skills";
-    skillsSection.innerHTML = "<h2>Skills:</h2>";
-
-    const skillsContainer = document.createElement("div");
-    skillsContainer.classList.add("skills-container");
-    skills.forEach((skill) => {
-      const skillCard = createSkillCard(skill.technology, skill.score);
-      skillsContainer.appendChild(skillCard);
+    window.addEventListener("resize", resize);
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+    window.addEventListener("mouseout", () => {
+      mouse.x = mouse.y = -9999;
     });
 
-    skillsSection.appendChild(skillsContainer);
-    outputElement.innerHTML = '';
-    outputElement.appendChild(skillsSection);
-    document.getElementById("about-section").style.display = "none";
-
-    const projectsSection = document.getElementById("projects-section");
-    projectsSection.style.display = "none";
+    resize();
+    step();
   }
 
-  function createSkillCard(skillName, skillScore) {
-    const skillCard = document.createElement("div");
-    skillCard.classList.add("skill-card");
+  /* ---------------------------------------------------------------------- */
+  /* Terminal                                                                */
+  /* ---------------------------------------------------------------------- */
 
-    const skillLabel = document.createElement("span");
-    skillLabel.classList.add("skill-label");
-    skillLabel.textContent = skillName;
-    skillCard.appendChild(skillLabel);
+  function initTerminal() {
+    const body = document.getElementById("term-body");
+    const out = document.getElementById("term-output");
+    const form = document.getElementById("term-form");
+    const input = document.getElementById("term-input");
+    if (!body || !out || !form || !input) return;
 
-    const progressBarContainer = document.createElement("div");
-    progressBarContainer.classList.add("progress-bar-container");
+    const history = [];
+    let histIdx = 0;
 
-    const progressBar = document.createElement("div");
-    progressBar.classList.add("progress-bar");
-    progressBar.style.width = `${skillScore * 10}%`;
-    progressBarContainer.appendChild(progressBar);
+    const esc = (s) =>
+      s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    skillCard.appendChild(progressBarContainer);
+    const goto = (id, label) => `<a href="#${id}" data-goto="${id}">${label || "#" + id}</a>`;
 
-    return skillCard;
+    const COMMANDS = {
+      help: {
+        desc: "list available commands",
+        run: () =>
+          [
+            `<span class="hl">Available commands</span>`,
+            ...Object.entries(COMMANDS)
+              .filter(([, c]) => !c.hidden)
+              .map(([name, c]) => `  <span class="hl">${name.padEnd(11)}</span><span class="muted">${c.desc}</span>`),
+            ``,
+            `<span class="muted">Tip: ↑/↓ for history, Tab to autocomplete.</span>`,
+          ].join("\n"),
+      },
+      whoami: {
+        desc: "who is this?",
+        run: () =>
+          [
+            `<span class="hl">Lourenço Santos</span>: Senior Security Engineer @ TUI`,
+            `Porto, Portugal · open to relocation`,
+            ``,
+            `Five years across AppSec, detection engineering, threat intelligence and incident response. Currently securing agentic AI: MCP gateways, agent registries, guardrails.`,
+          ].join("\n"),
+      },
+      experience: {
+        desc: "career so far",
+        run: () =>
+          [
+            `<span class="hl">2025 →</span>     Senior Security Engineer   <span class="vi">TUI</span>`,
+            `<span class="hl">2024–25</span>    SecOps Engineer            <span class="vi">Swapcard</span>`,
+            `<span class="hl">2023–24</span>    Cybersecurity Engineer     <span class="vi">Robert Bosch GmbH</span>`,
+            `<span class="hl">2021–23</span>    Cybersecurity Engineer     <span class="vi">Critical TechWorks</span> <span class="muted">(BMW)</span>`,
+            ``,
+            `Full details: ${goto("experience")}`,
+          ].join("\n"),
+      },
+      skills: {
+        desc: "tools and domains",
+        run: () =>
+          [
+            `<span class="hl">ai-security</span>   MCP/agent security, AI gateways, guardrails, LLM eval`,
+            `<span class="hl">appsec</span>        SAST · DAST · SCA · SBOM · secrets · Snyk · Dependency-Track`,
+            `<span class="hl">detection</span>     SigmaHQ · CrowdStrike NG-SIEM · Splunk · OpenCTI`,
+            `<span class="hl">offensive</span>     Burp Suite · ZAP · Metasploit · nmap · ffuf`,
+            `<span class="hl">code</span>          Python · Go · Bash · Java · SQL`,
+            `<span class="hl">grc</span>           PCI-DSS · SOC 2 · ISO 27001 · DSOMM · Drata`,
+            ``,
+            `More: ${goto("skills")}`,
+          ].join("\n"),
+      },
+      projects: {
+        desc: "research, thesis and write-ups",
+        run: () =>
+          [
+            `<span class="hl">•</span> Securing Keyless Entry Systems against Relay Attacks <span class="muted">(KCL, 2024)</span>`,
+            `<span class="hl">•</span> Shift-Left Security, B.Sc. thesis <span class="muted">(ISEP × Critical TechWorks, 2022)</span>`,
+            `<span class="hl">•</span> The Enigma Machine <span class="muted">(KCL, cryptography)</span>`,
+            `<span class="hl">•</span> Hack The Box: rank #5 in Portugal <span class="muted">(Jan 2024)</span>`,
+            ``,
+            `Read them: ${goto("work")}`,
+          ].join("\n"),
+      },
+      education: {
+        desc: "degrees and certifications",
+        run: () =>
+          [
+            `<span class="hl">M.Sc.</span> Advanced Cyber Security, King's College London <span class="muted">(2022–2024)</span>`,
+            `<span class="hl">B.Sc.</span> Computer Engineering, ISEP Porto <span class="muted">(2018–2022)</span>`,
+            ``,
+            `<span class="hl">certs</span> AWS Solutions Architect – Associate`,
+            `      ISC2 Certified in Cybersecurity (2024)`,
+            `      CEH v10 (2021, 95.2%)`,
+          ].join("\n"),
+      },
+      contact: {
+        desc: "how to reach me",
+        run: () =>
+          [
+            `<span class="hl">email</span>     <a href="mailto:lourencoramossantos@gmail.com">lourencoramossantos@gmail.com</a>`,
+            `<span class="hl">linkedin</span>  <a href="https://www.linkedin.com/in/lourenco00/" target="_blank" rel="noopener">linkedin.com/in/lourenco00</a>`,
+            `<span class="hl">github</span>    <a href="https://github.com/lourenco00" target="_blank" rel="noopener">github.com/lourenco00</a>`,
+          ].join("\n"),
+      },
+      clear: {
+        desc: "clear the screen",
+        run: () => {
+          out.innerHTML = "";
+          return null;
+        },
+      },
+      ls: {
+        hidden: true,
+        run: () => `about.txt  experience/  skills.json  projects/  contact.vcf  <span class="muted">.flag</span>`,
+      },
+      cat: {
+        hidden: true,
+        run: (args) =>
+          args[0] === ".flag"
+            ? `HTB{th4nk5_f0r_p0k1ng_ar0und}`
+            : args[0]
+            ? `cat: ${esc(args[0])}: try <span class="hl">help</span> instead 😉`
+            : `usage: cat &lt;file&gt;`,
+      },
+      sudo: {
+        hidden: true,
+        run: () => `<span class="warn">lourenco is not in the sudoers file. This incident will be reported.</span>`,
+      },
+      date: { hidden: true, run: () => new Date().toString() },
+      echo: { hidden: true, run: (args) => esc(args.join(" ")) },
+      history: { hidden: true, run: () => history.map((h, i) => `  ${String(i + 1).padStart(3)}  ${esc(h)}`).join("\n") },
+      exit: { hidden: true, run: () => `There is no escape. Try <span class="hl">contact</span> instead.` },
+    };
 
-  }
+    const ALIASES = { about: "whoami", work: "projects", certs: "education", "?": "help", man: "help" };
 
-}
+    function print(html) {
+      if (html == null) return;
+      const div = document.createElement("div");
+      div.innerHTML = html;
+      out.appendChild(div);
+    }
 
+    function scrollBottom() {
+      body.scrollTop = body.scrollHeight;
+    }
 
-// ############################ OTHER FUNCTIONS #############################################
+    function run(raw) {
+      const line = raw.trim();
+      print(`<span class="cmd-echo"><span class="p">$</span> ${esc(line)}</span>`);
+      if (!line) return scrollBottom();
 
-function loadPDFPreview(pdfUrl, container) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.worker.min.js';
+      // accept the old site's "--help" style commands too
+      const [first, ...args] = line.split(/\s+/);
+      let name = first.toLowerCase().replace(/^-+/, "");
+      name = ALIASES[name] || name;
 
-  pdfjsLib.getDocument(pdfUrl).promise.then(function (pdf) {
-    pdf.getPage(1).then(function (page) {
-      const desiredWidth = container.clientWidth;
-      const unscaledViewport = page.getViewport({ scale: 1 });
-      const scale = desiredWidth / unscaledViewport.width;
-      const scaledViewport = page.getViewport({ scale: scale });
+      const cmd = COMMANDS[name];
+      if (cmd) {
+        print(cmd.run(args));
+      } else {
+        print(`<span class="warn">command not found: ${esc(first)}</span>. Type <span class="hl">help</span>.`);
+      }
+      print("&nbsp;");
+      scrollBottom();
+    }
 
-
-      const canvas = document.createElement("canvas");
-      const context = canvas.getContext("2d");
-      canvas.width = scaledViewport.width;
-      canvas.height = scaledViewport.height;
-
-      const renderContext = {
-        canvasContext: context,
-        viewport: scaledViewport
-      };
-
-      container.innerHTML = "";
-      container.appendChild(canvas);
-
-      page.render(renderContext);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const value = input.value;
+      if (value.trim()) history.push(value.trim());
+      histIdx = history.length;
+      input.value = "";
+      run(value);
     });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp") {
+        if (histIdx > 0) histIdx--;
+        input.value = history[histIdx] || "";
+        e.preventDefault();
+      } else if (e.key === "ArrowDown") {
+        if (histIdx < history.length) histIdx++;
+        input.value = history[histIdx] || "";
+        e.preventDefault();
+      } else if (e.key === "Tab") {
+        const v = input.value.trim().toLowerCase();
+        if (!v) return;
+        const match = Object.keys(COMMANDS).find((c) => c.startsWith(v) && !COMMANDS[c].hidden);
+        if (match) {
+          input.value = match;
+          e.preventDefault();
+        }
+      } else if (e.key === "l" && e.ctrlKey) {
+        out.innerHTML = "";
+        e.preventDefault();
+      }
+    });
+
+    body.addEventListener("click", (e) => {
+      const link = e.target.closest("a[data-goto]");
+      if (link) return; // let anchor navigation happen
+      if (window.getSelection().toString()) return; // allow selecting text
+      input.focus({ preventScroll: true });
+    });
+
+    // Intro: type out `whoami`, then hint at `help`
+    function intro() {
+      const text = "whoami";
+      if (reduceMotion) {
+        run(text);
+        print(`Type <span class="hl">help</span> to see what else you can do.`);
+        return;
+      }
+      let i = 0;
+      input.setAttribute("readonly", "");
+      const timer = setInterval(() => {
+        input.value = text.slice(0, ++i);
+        if (i >= text.length) {
+          clearInterval(timer);
+          setTimeout(() => {
+            input.value = "";
+            input.removeAttribute("readonly");
+            run(text);
+            print(`Type <span class="hl">help</span> to see what else you can do.`);
+            scrollBottom();
+          }, 350);
+        }
+      }, 110);
+    }
+
+    setTimeout(intro, 600);
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Nav + reveal                                                            */
+  /* ---------------------------------------------------------------------- */
+
+  function initNav() {
+    const nav = document.querySelector(".nav");
+    const onScroll = () => nav && nav.classList.toggle("scrolled", window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const links = document.querySelectorAll(".nav-links a[href^='#']");
+    const sections = [...links].map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    if (!("IntersectionObserver" in window)) return;
+
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
+
+  function initReveal() {
+    const items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window) || reduceMotion) {
+      items.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    items.forEach((el) => io.observe(el));
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const year = document.getElementById("year");
+    if (year) year.textContent = new Date().getFullYear();
+    initNetwork();
+    initTerminal();
+    initNav();
+    initReveal();
   });
-}
-
-
-function displayOutput(text) {
-  const output = document.getElementById("output");
-  output.classList.remove("hidden");
-  output.innerHTML += "<p class='output-text'>" + text + "</p>";
-}
-
-function clearAllSections() {
-  const outputElement = document.getElementById("output");
-  const projectsSection = document.getElementById("projects-section");
-  outputElement.innerHTML = "";
-  outputElement.classList.add("hidden");
-  projectsSection.style.display = "none";
-}
-
-function validateInput(inputValue) {
-  const allowedCommands = ["--help", "--about", "--skills", "--projects", "--contact"];
-  return allowedCommands.includes(inputValue.toLowerCase());
-}
-
-function showError(errorMessage) {
-  const errorElement = document.createElement("p");
-  errorElement.style.color = "red";
-  errorElement.textContent = errorMessage;
-
-  const inputElement = document.getElementById("help-input");
-  inputElement.parentElement.insertBefore(errorElement, inputElement.nextSibling);
-
-  setTimeout(() => {
-    errorElement.remove();
-  }, 3000);
-}
-
-window.onload = initializeParticles;
+})();
